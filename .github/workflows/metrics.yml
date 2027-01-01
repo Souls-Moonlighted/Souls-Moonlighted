@@ -1,0 +1,43 @@
+name: Generate GitHub Metrics
+
+on:
+  # Run automatically every 24 hours
+  schedule:
+    - cron: "0 0 * * *"
+
+  # Allow manual trigger from the Actions tab
+  workflow_dispatch:
+
+  # Run when this workflow file is added or updated on main
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/metrics.yml"
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Generate GitHub Metrics SVG
+        uses: lowlighter/metrics@latest
+        with:
+          # Uses built-in GITHUB_TOKEN for public stats/languages (no PAT setup needed).
+          # To include private repos/contributions later, create a PAT secret named METRICS_TOKEN
+          # and replace GITHUB_TOKEN with METRICS_TOKEN below.
+          token: ${{ secrets.GITHUB_TOKEN }}
+          user: ${{ github.repository_owner }}
+          filename: assets/github-metrics.svg
+          committer_branch: main
+          output_action: commit
+
+          # Layout & base sections
+          config_display: large
+          base: header, activity, repositories
+
+          # Languages plugin
+          plugin_languages: yes
+          plugin_languages_details: bytes-size, percentage
+          plugin_languages_limit: 8

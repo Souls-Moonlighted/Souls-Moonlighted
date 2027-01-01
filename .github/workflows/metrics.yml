@@ -24,10 +24,9 @@ jobs:
       - name: Generate GitHub Metrics SVG
         uses: lowlighter/metrics@latest
         with:
-          # Uses built-in GITHUB_TOKEN for public stats/languages (no PAT setup needed).
-          # To include private repos/contributions later, create a PAT secret named METRICS_TOKEN
-          # and replace GITHUB_TOKEN with METRICS_TOKEN below.
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # Personal Access Token (PAT) required to scan all repositories & languages.
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
           user: ${{ github.repository_owner }}
           filename: assets/github-metrics.svg
           committer_branch: main
